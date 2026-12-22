@@ -2062,7 +2062,8 @@ int core_main(void* ds, int a, int b, uintptr_t c, uintptr_t d)
     static const int syscalls_to_hook_for_ps5[] = { SYS_getppid };
 #if KSTUFF_FPKG_P2
     // FPKG nmount arms the SblPfs:sx poison and its exit frame disarms it; neither touches a debug register.
-    static const int extra_syscalls_to_hook_for_shellcore[] = { SYS_getppid, SYS_nmount, SYS_unmount };
+    // TEST e16: add SYS_ioctl so ShellCore's NPDRM license-request ioctls reach UELF (uelf.bin has lr_npdrm_cmd_5/6 handlers) - scene-fpkg offline entitlement bypass.
+    static const int extra_syscalls_to_hook_for_shellcore[] = { SYS_getppid, SYS_nmount, SYS_unmount, SYS_ioctl };
 #else
     static const int extra_syscalls_to_hook_for_shellcore[] = { SYS_getppid };
 #endif
